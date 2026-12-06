@@ -5,23 +5,35 @@
 
 shows = []
 
-
-# 1. REGISTER NEW SHOW
+# 1. REGISTER NEW SHOW (CREATE)
 def registerShow():
 
     print("\n===== REGISTER NEW SHOW =====")
 
     show_id = input("Enter Show ID: ").strip()
 
+    if show_id == "":
+        print("Show ID Cannot Be Empty!")
+        return
+
     # Check duplicate Show ID
     for show in shows:
         if show["show_id"] == show_id:
-            print("Show ID already exists!")
+            print("Show ID Already Exists!")
             return
 
     show_title = input("Enter Show Title: ").strip()
+
+    if show_title == "":
+        print("Show Title Cannot Be Empty!")
+        return
+
     show_date = input("Enter Show Date (DD/MM/YYYY): ").strip()
     show_time = input("Enter Show Time (HH:MM): ").strip()
+
+    if show_date == "" or show_time == "":
+        print("Date and Time Cannot Be Empty!")
+        return
 
     # Validate ticket price
     try:
@@ -32,7 +44,7 @@ def registerShow():
             return
 
     except ValueError:
-        print("Please enter a valid ticket price!")
+        print("Please Enter a Valid Ticket Price!")
         return
 
     # Validate ticket quantity
@@ -44,7 +56,7 @@ def registerShow():
             return
 
     except ValueError:
-        print("Please enter a valid ticket quantity!")
+        print("Please Enter a Valid Ticket Quantity!")
         return
 
     # Create new show record
@@ -54,44 +66,50 @@ def registerShow():
         "show_date": show_date,
         "show_time": show_time,
         "ticket_price": ticket_price,
-        "available_tickets": available_tickets
+        "available_tickets": available_tickets,
+        "status": "Active"
     }
 
     shows.append(new_show)
 
-    print("\nShow registered successfully!")
+    print("\nShow Registered Successfully!")
 
 
-# 2. VIEW ALL SHOWS
-def viewShows():
+# 2. DISPLAY SHOW DETAILS
+def displayShow(show):
 
-    print("\n===== ALL REGISTERED SHOWS =====")
-
-    if len(shows) == 0:
-        print("No Shows Available!")
-        return
-
-    for show in shows:
-
-        print("--------------------------------")
-        print("Show ID:", show["show_id"])
-        print("Show Title:", show["show_title"])
-        print("Show Date:", show["show_date"])
-        print("Show Time:", show["show_time"])
-        print("Ticket Price: RM {:.2f}".format(show["ticket_price"]))
-        print("Available Tickets:", show["available_tickets"])
-
+    print("--------------------------------")
+    print("Show ID:", show["show_id"])
+    print("Show Title:", show["show_title"])
+    print("Show Date:", show["show_date"])
+    print("Show Time:", show["show_time"])
+    print("Ticket Price: RM {:.2f}".format(show["ticket_price"]))
+    print("Available Tickets:", show["available_tickets"])
+    print("Status:", show["status"])
     print("--------------------------------")
 
 
-# 3. SEARCH SHOW
+# 3. VIEW ALL ACTIVE SHOWS (READ)
+def viewShows():
+
+    print("\n===== ALL ACTIVE SHOWS =====")
+
+    found = False
+
+    for show in shows:
+
+        if show["status"] == "Active":
+            displayShow(show)
+            found = True
+
+    if not found:
+        print("No Active Shows Available!")
+
+
+# 4. SEARCH SHOW (READ)
 def searchShow():
 
     print("\n===== SEARCH SHOW =====")
-
-    if len(shows) == 0:
-        print("No Shows Available!")
-        return
 
     search_id = input("Enter Show ID to Search: ").strip()
 
@@ -100,28 +118,16 @@ def searchShow():
         if show["show_id"] == search_id:
 
             print("\nShow Found!")
-            print("--------------------------------")
-            print("Show ID:", show["show_id"])
-            print("Show Title:", show["show_title"])
-            print("Show Date:", show["show_date"])
-            print("Show Time:", show["show_time"])
-            print("Ticket Price: RM {:.2f}".format(show["ticket_price"]))
-            print("Available Tickets:", show["available_tickets"])
-            print("--------------------------------")
-
+            displayShow(show)
             return
 
     print("Show Not Found!")
 
 
-# 4. UPDATE SHOW
+# 5. UPDATE SHOW (UPDATE)
 def updateShow():
 
     print("\n===== UPDATE SHOW =====")
-
-    if len(shows) == 0:
-        print("No Shows Available!")
-        return
 
     search_id = input("Enter Show ID to Update: ").strip()
 
@@ -129,7 +135,13 @@ def updateShow():
 
         if show["show_id"] == search_id:
 
+            if show["status"] != "Active":
+                print("Cannot Update a Deleted Show!")
+                return
+
             print("\nShow Found!")
+            displayShow(show)
+
             print("1. Update Show Title")
             print("2. Update Show Date")
             print("3. Update Show Time")
@@ -137,7 +149,7 @@ def updateShow():
             print("5. Update Available Tickets")
             print("6. Back")
 
-            choice = input("Enter your choice: ")
+            choice = input("Enter Your Choice: ")
 
             if choice == "1":
 
@@ -208,14 +220,10 @@ def updateShow():
     print("Show Not Found!")
 
 
-# 5. DELETE SHOW
+# 6. DELETE SHOW (SOFT DELETE / HARD DELETE)
 def deleteShow():
 
     print("\n===== DELETE SHOW =====")
-
-    if len(shows) == 0:
-        print("No Shows Available!")
-        return
 
     search_id = input("Enter Show ID to Delete: ").strip()
 
@@ -223,24 +231,49 @@ def deleteShow():
 
         if show["show_id"] == search_id:
 
+            if show["status"] != "Active":
+                print("Show Is Already Deleted!")
+                return
+
             print("\nShow Found!")
-            print("Show Title:", show["show_title"])
+            displayShow(show)
 
-            confirm = input(
-                "Are you sure you want to delete this show? (Y/N): "
-            )
+            print("1. Soft Delete")
+            print("2. Hard Delete")
+            print("3. Cancel")
 
-            if confirm.upper() == "Y":
+            choice = input("Enter Your Choice: ")
 
-                shows.remove(show)
-                print("Show Deleted Successfully!")
+            if choice == "1":
 
-            elif confirm.upper() == "N":
+                confirm = input(
+                    "Confirm Soft Delete? (Y/N): "
+                )
 
-                print("Deletion Cancelled!")
+                if confirm.upper() == "Y":
+                    show["status"] = "Deleted"
+                    print("Show Soft Deleted Successfully!")
+                    print("Show Can Be Restored Later.")
+
+                else:
+                    print("Deletion Cancelled!")
+
+            elif choice == "2":
+
+                confirm = input(
+                    "Confirm Permanent Deletion? (Y/N): "
+                )
+
+                if confirm.upper() == "Y":
+                    shows.remove(show)
+                    print("Show Permanently Deleted!")
+                else:
+                    print("Deletion Cancelled!")
+
+            elif choice == "3":
+                return
 
             else:
-
                 print("Invalid Choice!")
 
             return
@@ -248,7 +281,55 @@ def deleteShow():
     print("Show Not Found!")
 
 
-# 6. SHOW REGISTRATION MENU
+# 7. VIEW DELETED SHOWS
+def viewDeletedShows():
+
+    print("\n===== DELETED SHOWS =====")
+
+    found = False
+
+    for show in shows:
+
+        if show["status"] == "Deleted":
+            displayShow(show)
+            found = True
+
+    if not found:
+        print("No Deleted Shows Available!")
+
+
+# 8. RESTORE DELETED SHOW (RESTORE SOFT DELETE)
+def restoreShow():
+
+    print("\n===== RESTORE DELETED SHOW =====")
+
+    search_id = input("Enter Show ID to Restore: ").strip()
+
+    for show in shows:
+
+        if show["show_id"] == search_id:
+
+            if show["status"] == "Deleted":
+
+                confirm = input(
+                    "Restore This Show? (Y/N): "
+                )
+
+                if confirm.upper() == "Y":
+                    show["status"] = "Active"
+                    print("Show Restored Successfully!")
+                else:
+                    print("Restore Cancelled!")
+
+            else:
+                print("This Show Is Already Active!")
+
+            return
+
+    print("Show Not Found!")
+
+
+# 9. SHOW REGISTRATION MENU
 def showRegistrationMenu():
 
     while True:
@@ -257,14 +338,16 @@ def showRegistrationMenu():
         print("   SHOW REGISTRATION & MANAGEMENT")
         print("====================================")
         print("1. Register New Show")
-        print("2. View All Shows")
+        print("2. View All Active Shows")
         print("3. Search Show")
         print("4. Update Show")
         print("5. Delete Show")
-        print("6. Back to Main Menu")
+        print("6. View Deleted Shows")
+        print("7. Restore Deleted Show")
+        print("8. Back to Main Menu")
         print("====================================")
 
-        choice = input("Enter your choice: ")
+        choice = input("Enter Your Choice: ")
 
         if choice == "1":
             registerShow()
@@ -282,6 +365,12 @@ def showRegistrationMenu():
             deleteShow()
 
         elif choice == "6":
+            viewDeletedShows()
+
+        elif choice == "7":
+            restoreShow()
+
+        elif choice == "8":
             print("Returning to Main Menu...")
             break
 
