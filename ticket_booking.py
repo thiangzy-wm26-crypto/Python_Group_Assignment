@@ -1,11 +1,9 @@
 #TicketBooking (Module2)
-#completed BUT MIGHT CHANGE if I have more time!!
 
 import show_registration
 
 bookings = []
 bookingCount = {"booking": 500}
-#above might need a new .py to prevent error (test later)
 
 def showList():
     print("="*5, "SHOWS AVAILABLE", "="*5)
