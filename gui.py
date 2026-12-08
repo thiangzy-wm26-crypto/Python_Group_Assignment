@@ -14,7 +14,7 @@ def open_booking_page():
 
 
 def open_cancel_page():
-    cancellation_gui.cancellationMenu(window)
+    cancellation_gui.open_cancel_booking()
 
 
 def open_report_page():
