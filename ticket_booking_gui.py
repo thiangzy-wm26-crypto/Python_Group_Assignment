@@ -70,7 +70,7 @@ class TicketBookFrame(tk.Frame):
                 self.show_listbox.insert(tk.END, line)
 
         def find_show(show_id):
-            for s in show_registration.shows:
+            for s in show_registration_gui.shows:
                 if s["show_id"].lower() == show_id.lower():
                     return s
             return None
@@ -80,7 +80,7 @@ class TicketBookFrame(tk.Frame):
             qty_str = self.qty_entry.get().strip()
             name = self.name_entry.get().strip()
 
-            if len(show_registration.shows)== 0:
+            if len(show_registration_gui.shows)== 0:
                 messagebox.showwarning("Error","!NO CURRENT SHOWS AVAILABLE!")
                 return
 
@@ -120,7 +120,7 @@ class TicketBookFrame(tk.Frame):
             save_bookings()
 
         #>>Update Inventory
-             for s in show_registration.shows:
+             for s in show_registration_gui.shows:
                 if s["show_id"]== show["show_id"]:
                     s["available_tickets"] -= qty
                     break
