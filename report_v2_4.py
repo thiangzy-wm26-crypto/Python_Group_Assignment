@@ -6,7 +6,7 @@ from tkinter import messagebox
 import json
 import os
 
-import show_registration
+import show_registration_gui
 import ticket_booking_gui as ticket_booking
 
 FILENAME = "receipts.json"
@@ -84,8 +84,8 @@ class Receipt:
 
 
 def get_shows():
-    if len(show_registration.shows) > 0:
-        return show_registration.shows
+    if len(show_registration_gui.shows) > 0:
+        return show_registration_gui.shows
     if os.path.exists("shows.json"):
         return load_records("shows.json")
     return []
@@ -124,13 +124,13 @@ class ReportPage:
         self.current_list = []
         self.view_trash = False
 
-        #Header Banner
+        # Header Banner
         header_frame = tk.Frame(self.window, bg="#030712", pady=9)
         header_frame.pack(fill="x")
         tk.Label(header_frame, text="PAYMENT & SALES MANAGEMENT",
                  font=("Arial", 12, "bold"), bg="#030712", fg="#f9fafb").pack()
 
-        #Receipt Card
+        # Receipt Card
         top_card = tk.Frame(self.window, bg="#1f2937", padx=15, pady=12)
         top_card.pack(fill="x", padx=16, pady=(12, 8))
 
@@ -163,11 +163,11 @@ class ReportPage:
                   bg="#16a34a", fg="#ffffff", padx=12, pady=3,
                   command=self.add_receipt).grid(row=1, column=6)
 
-        #Two box for Receipt List & Receipt Preview
+        # Two box for Receipt List & Receipt Preview
         mid_frame = tk.Frame(self.window, bg="#111827")
         mid_frame.pack(fill="both", expand=True, padx=16, pady=4)
 
-        #Receipt List
+        # Receipt List
         left_card = tk.Frame(mid_frame, bg="#1f2937", padx=12, pady=10)
         left_card.pack(side="left", fill="both", expand=True, padx=(0, 8))
 
@@ -175,7 +175,6 @@ class ReportPage:
                                    bg="#1f2937", fg="#60a5fa")
         self.list_label.pack(anchor="w", pady=(0, 6))
 
-        #Walao 那个字对不准，强迫症
         header_text = "{:<20} {:>10}".format("Receipt", "Amount")
         tk.Label(left_card, text=header_text, font=("Consolas", 10, "bold"),
                  bg="#374151", fg="#ffffff", anchor="w", padx=4, pady=4).pack(fill="x")
@@ -186,7 +185,7 @@ class ReportPage:
         self.listbox.pack(fill="both", expand=True, pady=(0, 8))
         self.listbox.bind("<<ListboxSelect>>", self.show_details)
 
-        #Buttons
+        # Buttons
         btn_frame = tk.Frame(left_card, bg="#1f2937")
         btn_frame.pack(fill="x")
 
@@ -208,7 +207,7 @@ class ReportPage:
                   bg="#dc2626", fg="#ffffff", pady=4,
                   command=self.hard_delete).grid(row=1, column=1, padx=(4, 0), pady=3)
 
-        #Receipt Preview
+        # Receipt Preview
         right_card = tk.Frame(mid_frame, bg="#1f2937", padx=12, pady=10)
         right_card.pack(side="right", fill="both", expand=True, padx=(8, 0))
 
@@ -219,7 +218,7 @@ class ReportPage:
                                     bg="#0f172a", fg="#f8fafc", padx=8, pady=8)
         self.details_text.pack(fill="both", expand=True)
 
-        #Bottom Bar
+        # Bottom Bar
         bottom_frame = tk.Frame(self.window, bg="#111827")
         bottom_frame.pack(fill="x", padx=16, pady=(8, 12))
 
@@ -300,7 +299,7 @@ class ReportPage:
         self.details_text.delete("1.0", tk.END)
         self.details_text.insert(tk.END, selected.details())
 
-    #CREATE
+    # CREATE
     def add_receipt(self):
         bk_id = self.bk_entry.get().strip()
         if bk_id == "":
@@ -357,7 +356,7 @@ class ReportPage:
         self.details_text.insert(tk.END, new_rc.details())
         messagebox.showinfo("Success", "Receipt " + rc_id + " generated!")
 
-    #UPDATE
+    # UPDATE
     def update_payment(self):
         rc = self.get_selected()
         if rc is None:
@@ -379,7 +378,7 @@ class ReportPage:
         self.refresh_list()
         self.details_text.delete("1.0", tk.END)
 
-    # soft delete (Void&Restore)
+    # soft delete (Void & Restore)
     def soft_delete(self):
         rc = self.get_selected()
         if rc is None:
@@ -399,7 +398,7 @@ class ReportPage:
             self.details_text.delete("1.0", tk.END)
             messagebox.showinfo("Restored", "Receipt " + rc.receipt_id + " restored!")
 
-    #hard delete (Delete Permanently)
+    # hard delete (Delete Permanently)
     def hard_delete(self):
         rc = self.get_selected()
         if rc is None:
@@ -488,8 +487,8 @@ def reportMenu(master=None):
 
 
 if __name__ == "__main__":
-    if len(show_registration.shows) == 0:
-        show_registration.shows.append({
+    if len(show_registration_gui.shows) == 0:
+        show_registration_gui.shows.append({
             "show_id": "S001", "show_title": "Hamilton",
             "show_date": "12/12/2026", "show_time": "8:30",
             "ticket_price": 80.0, "available_tickets": 45
