@@ -1,16 +1,13 @@
 import tkinter as tk
 import show_registration_gui
 import report_v2_4
-# 做好 GUI 后，把 # 删掉，并把文件名改成你们自己的文件名（不加 .py）：
-# import ticket_booking_gui
+import ticket_booking_gui
 # GUI முடித்த பிறகு, கீழே உள்ள '#' குறியீட்டை நீக்கிவிட்டு, உங்கள் சொந்த கோப்பு பெயரை ('.py' இல்லாமல்) மாற்றவும்:
 # import cancellation_gui
 
 def open_show_page():
     show_registration_gui.open_show_registration()
 
-
-# 2. Chow Xin Yi (Show Listing & Ticket Booking)
 def open_booking_page():
     ticket_booking_gui.open_ticket_booking()
     pass
@@ -41,7 +38,6 @@ tk.Button(window, text="Show Registration", width=25,
           command=open_show_page).pack(pady=10)
 
 # Chow Xin Yi - Show Listing & Ticket Booking
-# (写好后在括号里加上 , command=open_booking_page )
 tk.Button(window, text="Ticket Booking", width=25,
           command= open_booking_page).pack(pady=10)
 
