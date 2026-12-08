@@ -7,7 +7,7 @@ import json
 import os
 
 import show_registration
-import ticket_booking
+import ticket_booking_gui as ticket_booking
 
 FILENAME = "receipts.json"
 
