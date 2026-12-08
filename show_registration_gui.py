@@ -9,6 +9,7 @@ from tkinter import ttk, messagebox
 
 shows = []
 
+
 def open_show_registration():
 
     window = tk.Toplevel()
@@ -50,8 +51,9 @@ def open_show_registration():
     ]
 
     entries = {}
+    i = 0
 
-    for i, label in enumerate(labels):
+    for label in labels:
 
         tk.Label(form, text=label).grid(
             row=i // 2,
@@ -70,6 +72,7 @@ def open_show_registration():
         )
 
         entries[label] = entry
+        i = i + 1
 
     # ======================================
     # GET FORM DATA
@@ -84,14 +87,7 @@ def open_show_registration():
         ticket_price = entries["Ticket Price (RM)"].get().strip()
         available_tickets = entries["Available Tickets"].get().strip()
 
-        if not all([
-            show_id,
-            show_title,
-            show_date,
-            show_time,
-            ticket_price,
-            available_tickets
-        ]):
+        if show_id == "" or show_title == "" or show_date == "" or show_time == "" or ticket_price == "" or available_tickets == "":
             messagebox.showerror(
                 "Error",
                 "Please fill in all fields!"
@@ -112,7 +108,7 @@ def open_show_registration():
             )
             return None
 
-        return {
+        data = {
             "show_id": show_id,
             "show_title": show_title,
             "show_date": show_date,
@@ -122,14 +118,16 @@ def open_show_registration():
             "status": "Active"
         }
 
+        return data
+
     # ======================================
     # CLEAR FORM
     # ======================================
 
     def clear_form():
 
-        for entry in entries.values():
-            entry.delete(0, tk.END)
+        for label in labels:
+            entries[label].delete(0, tk.END)
 
         selected_show_id.set("")
 
@@ -197,10 +195,11 @@ def open_show_registration():
 
     def view_active_shows():
 
-        active_shows = [
-            show for show in shows
-            if show["status"] == "Active"
-        ]
+        active_shows = []
+
+        for show in shows:
+            if show["status"] == "Active":
+                active_shows.append(show)
 
         refresh_table(active_shows)
 
@@ -258,7 +257,7 @@ def open_show_registration():
 
         selection = table.selection()
 
-        if not selection:
+        if len(selection) == 0:
             return
 
         values = table.item(selection[0], "values")
@@ -275,6 +274,17 @@ def open_show_registration():
     # ======================================
 
     def update_show():
+
+        old_id = selected_show_id.get()
+
+        if old_id == "":
+            messagebox.showwarning(
+                "Warning",
+                "Please select a show from the table first!"
+            )
+            return
+
+        data = get_form_data()
 
         if data is None:
             return
@@ -299,7 +309,13 @@ def open_show_registration():
                             )
                             return
 
-                show.update(data)
+                show["show_id"] = data["show_id"]
+                show["show_title"] = data["show_title"]
+                show["show_date"] = data["show_date"]
+                show["show_time"] = data["show_time"]
+                show["ticket_price"] = data["ticket_price"]
+                show["available_tickets"] = data["available_tickets"]
+                show["status"] = data["status"]
 
                 messagebox.showinfo(
                     "Success",
@@ -354,6 +370,23 @@ def open_show_registration():
                         "Success",
                         "Show Soft Deleted Successfully!"
                     )
+
+                elif choice is False:
+
+                    confirm = messagebox.askyesno(
+                        "Confirm",
+                        "Permanently delete this show?"
+                    )
+
+                    if confirm:
+                        shows.remove(show)
+
+                        messagebox.showinfo(
+                            "Success",
+                            "Show Permanently Deleted!"
+                        )
+
+                refresh_table()
                 clear_form()
                 return
 
@@ -368,10 +401,11 @@ def open_show_registration():
 
     def view_deleted_shows():
 
-        deleted_shows = [
-            show for show in shows
-            if show["status"] == "Deleted"
-        ]
+        deleted_shows = []
+
+        for show in shows:
+            if show["status"] == "Deleted":
+                deleted_shows.append(show)
 
         refresh_table(deleted_shows)
 
@@ -442,19 +476,23 @@ def open_show_registration():
         ("Clear", clear_form)
     ]
 
-    for i, (text, command) in enumerate(buttons):
+    i = 0
+
+    for button in buttons:
 
         tk.Button(
             button_frame,
-            text=text,
+            text=button[0],
             width=14,
-            command=command
+            command=button[1]
         ).grid(
             row=i // 4,
             column=i % 4,
             padx=5,
             pady=5
         )
+
+        i = i + 1
 
     # ======================================
     # SHOW TABLE
