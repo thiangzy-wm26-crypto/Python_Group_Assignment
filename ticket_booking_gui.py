@@ -149,3 +149,4 @@ if __name__ == "__main__":
     root.geometry("850x480")
     TicketBookFrame(root).pack(fill="both", expand=True)
     root.mainloop()
+    open_ticket_booking()
