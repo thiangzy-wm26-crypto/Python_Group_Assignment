@@ -120,7 +120,10 @@ class TicketBookFrame(tk.Frame):
             save_bookings()
 
         #>>Update Inventory
-            show["available_tickets"] -=qty
+             for s in show_registration.shows:
+                if s["show_id"]== show["show_id"]:
+                    s["available_tickets"] -= qty
+                    break
             messagebox.showinfo("Booking Successful!!",
                                 "Booking ID : " + booking_id + "\n" +
                                 "Show       : " + show["show_title"] + "\n" +
@@ -136,16 +139,8 @@ class TicketBookFrame(tk.Frame):
         tk.Button(self, text= "Refresh Shows", command= show_list).pack(pady= 5)
         show_list()
 
-
-#Test DATA// Delete Before Merging!!
-if __name__ == "__main__":
-    show_registration.shows.append({"show_id": "S001", "show_title": "Hamilton",
-                                    "show_date": "12/12/2026", "show_time": "8:30", "ticket_price": 80,
-                                    "available_tickets": 50, "status": "Active"})
-#Test DATA^^^-------
-
-    root = tk.Tk()
-    root.title("Ticket Booking GUI Test")
-    root.geometry("850x480")
-    TicketBookFrame(root).pack(fill="both", expand=True)
-    root.mainloop()
+def open_ticket_booking():
+    window = tk.Toplevel()
+    window.title("Ticket Booking")
+    window.geometry("850x480")
+    TicketBookFrame(window).pack(fill= "both", expand= True)
