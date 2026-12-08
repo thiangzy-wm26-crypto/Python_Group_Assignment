@@ -219,7 +219,7 @@ def open_show_registration():
         search_price = entries["Ticket Price (RM)"].get().strip()
         search_tickets = entries["Available Tickets"].get().strip()
         
-    if search_id == "" and search_title == "" and search_date == "" and search_time == "" and search_price == "" and search_tickets == "":
+        if search_id == "" and search_title == "" and search_date == "" and search_time == "" and search_price == "" and search_tickets == "":
             messagebox.showwarning(
                 "Warning",
                 "Please enter at least one field to search!"
