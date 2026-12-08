@@ -12,7 +12,7 @@ def open_show_page():
 
 # 2. Chow Xin Yi (Show Listing & Ticket Booking)
 def open_booking_page():
-    # 把 pass 删掉！！！，换成你们自己的：文件名.函数名() （例如: ticket_booking_gui.open_booking()）
+    ticket_booking_gui.open_ticket_booking()
     pass
 
 # 3. Sheila (Booking Cancellation & Refund)
@@ -42,8 +42,8 @@ tk.Button(window, text="Show Registration", width=25,
 
 # Chow Xin Yi - Show Listing & Ticket Booking
 # (写好后在括号里加上 , command=open_booking_page )
-# 我们先测已完成的部分，未完成的加进去会报错。不是我偷懒不帮你们加
-tk.Button(window, text="Ticket Booking", width=25).pack(pady=10)
+tk.Button(window, text="Ticket Booking", width=25,
+          command= open_booking_page).pack(pady=10)
 
 # Sheila - Booking Cancellation & Refund
 # (முடித்த பிறகு, அடைப்புக்குறிக்குள் , command=open_cancel_page என்று சேர்க்கவும்)
