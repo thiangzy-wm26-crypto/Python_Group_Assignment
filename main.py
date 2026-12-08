@@ -3,7 +3,7 @@
 # MAIN PROGRAM
 # ==========================================
 
-import show_registration
+import show_registration_gui
 import ticket_booking##i am waiting to change this file names or youall can use this name
 import cancellation
 import report
@@ -26,7 +26,7 @@ def main():
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            show_registration.showRegistrationMenu()
+            show_registration_gui.open_show_registration()
 
         elif choice == "2":
             ticket_booking.ticketBookingMenu()
