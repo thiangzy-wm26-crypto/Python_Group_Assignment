@@ -105,4 +105,5 @@ show_registration.shows.append({"show_id": "S001", "show_title": "Hamilton",
 #Test DATA^^^-------
 
 if __name__ == "__main__":
-    ticketBookingMenu()
+    open_ticket_bookings()
+    
