@@ -1,14 +1,45 @@
 
 import tkinter as tk
 from tkinter import ttk, messagebox
-
+import json
+import os
 
 # ==========================================
 # SHOW REGISTRATION GUI
 # ==========================================
 
-shows = []
+FILENAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shows.json")
 
+
+def load_shows():
+    """Load show records from shows.json."""
+    if not os.path.exists(FILENAME):
+        return []
+
+    try:
+        with open(FILENAME, "r", encoding="utf-8") as file:
+            records = json.load(file)
+
+        if isinstance(records, list):
+            return records
+
+        return []
+    except (json.JSONDecodeError, OSError):
+        return []
+
+
+def save_shows():
+    """Save the current show records to shows.json."""
+    try:
+        with open(FILENAME, "w", encoding="utf-8") as file:
+            json.dump(shows, file, indent=4, ensure_ascii=False)
+        return True
+    except OSError as error:
+        messagebox.showerror("File Error", "Unable to save shows.json: " + str(error))
+        return False
+
+
+shows = load_shows()
 
 def open_show_registration():
 
