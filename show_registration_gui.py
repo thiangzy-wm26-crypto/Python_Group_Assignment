@@ -214,6 +214,7 @@ def open_show_registration():
                 return
 
         shows.append(data)
+        save_shows()
 
         messagebox.showinfo(
             "Success",
@@ -400,6 +401,7 @@ def open_show_registration():
                 show["ticket_price"] = data["ticket_price"]
                 show["available_tickets"] = data["available_tickets"]
                 show["status"] = data["status"]
+                save_shows()
 
                 messagebox.showinfo(
                     "Success",
@@ -449,6 +451,7 @@ def open_show_registration():
                 if choice is True:
 
                     show["status"] = "Deleted"
+                    save_shows()
 
                     messagebox.showinfo(
                         "Success",
@@ -464,6 +467,7 @@ def open_show_registration():
 
                     if confirm:
                         shows.remove(show)
+                        save_shows()
 
                         messagebox.showinfo(
                             "Success",
@@ -521,6 +525,7 @@ def open_show_registration():
 
                     if confirm:
                         show["status"] = "Active"
+                        save_shows()
 
                         messagebox.showinfo(
                             "Success",
