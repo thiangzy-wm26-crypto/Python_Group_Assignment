@@ -28,7 +28,7 @@ def save_records(filename, records):
 class Receipt:
     def __init__(self, receipt_id, booking_id, cust_name, show_title,
                  quantity, unit_price, subtotal, discount, final_payable,
-                 payment_method, is_deleted=False):
+                 payment_method, is_deleted=False, cancel_reason=""):
         self.receipt_id = receipt_id
         self.booking_id = booking_id
         self.cust_name = cust_name
@@ -40,16 +40,27 @@ class Receipt:
         self.final_payable = final_payable
         self.payment_method = payment_method
         self.is_deleted = is_deleted
+        self.cancel_reason = cancel_reason
 
     def summary_line(self):
         if self.is_deleted:
-            name_col = "[VOID] " + self.receipt_id + " " + self.cust_name
+            if self.cancel_reason == "Cancelled":
+                name_col = "[CANCELLED] " + self.receipt_id + " " + self.cust_name
+            else:
+                name_col = "[VOID] " + self.receipt_id + " " + self.cust_name
         else:
             name_col = self.receipt_id + " - " + self.cust_name
         return "{:<20} RM {:>7.2f}".format(name_col[:20], self.final_payable)
 
     def details(self):
-        status_str = "Voided (Soft Deleted)" if self.is_deleted else "Active"
+        if self.is_deleted:
+            if self.cancel_reason == "Cancelled":
+                status_str = "Cancelled"
+            else:
+                status_str = "Voided (Soft Deleted)"
+        else:
+            status_str = "Active"
+
         return ("----------------------------------------\n"
                 "      STAGE SHOW OFFICIAL RECEIPT       \n"
                 "----------------------------------------\n"
@@ -79,7 +90,8 @@ class Receipt:
             "discount": self.discount,
             "final_payable": self.final_payable,
             "payment_method": self.payment_method,
-            "is_deleted": self.is_deleted
+            "is_deleted": self.is_deleted,
+            "cancel_reason": self.cancel_reason
         }
 
 
@@ -250,6 +262,18 @@ class ReportPage:
             self.trash_btn.config(text="Recycle Bin (" + str(deleted_num) + ")")
             self.soft_btn.config(text="Void Receipt", bg="#d97706")
 
+    def sync_cancelled_bookings(self):
+        changed = False
+        for r in self.receipts:
+            bk = find_booking(r.booking_id)
+            if bk is not None and bk["status"] == "Cancelled":
+                if not r.is_deleted or r.cancel_reason != "Cancelled":
+                    r.is_deleted = True
+                    r.cancel_reason = "Cancelled"
+                    changed = True
+        if changed:
+            self.save_data()
+
     def load_data(self):
         records = load_records(FILENAME)
         self.receipts = []
@@ -257,7 +281,8 @@ class ReportPage:
             rc = Receipt(r["receipt_id"], r["booking_id"], r["cust_Name"],
                          r["show_title"], r["quantity"], r["unit_price"],
                          r["subtotal"], r["discount"], r["final_payable"],
-                         r["payment_method"], r["is_deleted"])
+                         r["payment_method"], r["is_deleted"],
+                         r.get("cancel_reason", ""))
             self.receipts.append(rc)
         self.refresh_list()
 
@@ -268,6 +293,7 @@ class ReportPage:
         save_records(FILENAME, records)
 
     def refresh_list(self):
+        self.sync_cancelled_bookings()
         self.listbox.delete(0, tk.END)
         self.current_list = []
 
@@ -296,6 +322,16 @@ class ReportPage:
         if not selection or len(self.current_list) == 0:
             return
         selected = self.current_list[selection[0]]
+
+        # if cancelled means cancelled liao
+        bk = find_booking(selected.booking_id)
+        if bk is not None and bk["status"] == "Cancelled":
+            if not selected.is_deleted or selected.cancel_reason != "Cancelled":
+                selected.is_deleted = True
+                selected.cancel_reason = "Cancelled"
+                self.save_data()
+                self.refresh_list()
+
         self.details_text.delete("1.0", tk.END)
         self.details_text.insert(tk.END, selected.details())
 
@@ -344,7 +380,7 @@ class ReportPage:
 
         new_rc = Receipt(rc_id, booking["booking_id"], booking["cust_Name"],
                          title, qty, price, subtotal, discount, total,
-                         self.pm_var.get(), False)
+                         self.pm_var.get(), False, "")
         self.receipts.append(new_rc)
         self.save_data()
 
@@ -388,11 +424,17 @@ class ReportPage:
             ans = messagebox.askyesno("Confirm", "Void receipt " + rc.receipt_id + "? (Can be restored)")
             if ans:
                 rc.is_deleted = True
+                rc.cancel_reason = "Void"
                 self.save_data()
                 self.refresh_list()
                 self.details_text.delete("1.0", tk.END)
         else:
+            bk = find_booking(rc.booking_id)
+            if bk is not None and bk["status"] == "Cancelled":
+                messagebox.showwarning("Warning", "Cannot restore receipt because booking " + rc.booking_id + " is cancelled.")
+                return
             rc.is_deleted = False
+            rc.cancel_reason = ""
             self.save_data()
             self.refresh_list()
             self.details_text.delete("1.0", tk.END)
