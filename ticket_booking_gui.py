@@ -3,7 +3,7 @@ from tkinter import messagebox
 import json
 import os
 
-import show_registration
+import show_registration_gui
 
 FILENAME= "bookings.json"
 
