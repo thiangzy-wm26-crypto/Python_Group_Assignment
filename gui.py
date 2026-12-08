@@ -10,7 +10,6 @@ def open_show_page():
 
 def open_booking_page():
     ticket_booking_gui.open_ticket_booking()
-    pass
 
 # 3. Sheila (Booking Cancellation & Refund)
 def open_cancel_page():
