@@ -24,7 +24,7 @@ def open_report_page():
 
 window = tk.Tk()
 window.title("Stage Show Ticket Booking Assistant App")
-window.geometry("800x500")
+window.geometry("500x300")
 
 title = tk.Label(
     window,
