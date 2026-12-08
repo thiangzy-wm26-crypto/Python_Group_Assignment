@@ -12,6 +12,9 @@ shows = []
 
 def open_show_registration():
 
+    for show in shows:
+        show["show_id"] = show["show_id"].upper()
+    
     window = tk.Toplevel()
     window.title("Show Registration & Management")
     window.geometry("1100x650")
@@ -80,7 +83,7 @@ def open_show_registration():
 
     def get_form_data():
 
-        show_id = entries["Show ID"].get().strip()
+        show_id = entries["Show ID"].get().strip().upper()
         show_title = entries["Show Title"].get().strip()
         show_date = entries["Show Date (DD/MM/YYYY)"].get().strip()
         show_time = entries["Show Time (HH:MM)"].get().strip()
@@ -172,7 +175,7 @@ def open_show_registration():
 
         for show in shows:
 
-            if show["show_id"] == data["show_id"]:
+            if show["show_id"].upper() == data["show_id"]:
                 messagebox.showerror(
                     "Error",
                     "Show ID Already Exists!"
@@ -209,32 +212,82 @@ def open_show_registration():
 
     def search_show():
 
-        search_id = entries["Show ID"].get().strip()
-
-        if search_id == "":
+        search_id = entries["Show ID"].get().strip().upper()
+        search_title = entries["Show Title"].get().strip().lower()
+        search_date = entries["Show Date (DD/MM/YYYY)"].get().strip()
+        search_time = entries["Show Time (HH:MM)"].get().strip()
+        search_price = entries["Ticket Price (RM)"].get().strip()
+        search_tickets = entries["Available Tickets"].get().strip()
+        
+    if search_id == "" and search_title == "" and search_date == "" and search_time == "" and search_price == "" and search_tickets == "":
             messagebox.showwarning(
                 "Warning",
-                "Please enter Show ID to search!"
+                "Please enter at least one field to search!"
             )
             return
 
+        found_shows = []
+
         for show in shows:
 
-            if show["show_id"] == search_id:
+            match = True
 
-                refresh_table([show])
-                select_show(show)
+            if search_id != "" and show["show_id"] != search_id:
+                match = False
 
-                messagebox.showinfo(
-                    "Found",
-                    "Show Found!"
-                )
-                return
+            if search_title != "" and search_title not in show["show_title"].lower():
+                match = False
 
-        messagebox.showerror(
-            "Not Found",
-            "Show Not Found!"
-        )
+            if search_date != "" and search_date != show["show_date"]:
+                match = False
+
+            if search_time != "" and search_time != show["show_time"]:
+                match = False
+
+            if search_price != "":
+                try:
+                    if float(search_price) != show["ticket_price"]:
+                        match = False
+                except ValueError:
+                    messagebox.showwarning(
+                        "Warning",
+                        "Please enter a valid ticket price!"
+                    )
+                    return
+
+            if search_tickets != "":
+                try:
+                    if int(search_tickets) != show["available_tickets"]:
+                        match = False
+                except ValueError:
+                    messagebox.showwarning(
+                        "Warning",
+                        "Please enter a valid ticket quantity!"
+                    )
+                    return
+
+            if match:
+                found_shows.append(show)
+
+        if len(found_shows) > 0:
+
+            refresh_table(found_shows)
+
+            if len(found_shows) == 1:
+                select_show(found_shows[0])
+
+            messagebox.showinfo(
+                "Found",
+                str(len(found_shows)) + " show(s) found!"
+            )
+
+        else:
+            refresh_table([])
+            messagebox.showerror(
+                "Not Found",
+                "Show Not Found!"
+            )
+
 
     # ======================================
     # SELECT SHOW FROM TABLE
@@ -251,7 +304,7 @@ def open_show_registration():
         entries["Ticket Price (RM)"].insert(0, str(show["ticket_price"]))
         entries["Available Tickets"].insert(0, str(show["available_tickets"]))
 
-        selected_show_id.set(show["show_id"])
+        selected_show_id.set(show["show_id"].upper())
 
     def on_table_select(event):
 
@@ -291,7 +344,7 @@ def open_show_registration():
 
         for show in shows:
 
-            if show["show_id"] == old_id:
+            if show["show_id"].upper() == old_id.upper():
 
                 if show["status"] != "Active":
                     messagebox.showerror(
@@ -300,7 +353,7 @@ def open_show_registration():
                     )
                     return
 
-                if data["show_id"] != old_id:
+                if data["show_id"] != old_id.upper():
                     for other in shows:
                         if other["show_id"] == data["show_id"]:
                             messagebox.showerror(
@@ -337,7 +390,7 @@ def open_show_registration():
 
     def delete_show():
 
-        show_id = selected_show_id.get()
+        show_id = selected_show_id.get().upper()
 
         if show_id == "":
             messagebox.showwarning(
@@ -348,7 +401,7 @@ def open_show_registration():
 
         for show in shows:
 
-            if show["show_id"] == show_id:
+            if show["show_id"] == show_id.upper():
 
                 if show["status"] != "Active":
                     messagebox.showwarning(
@@ -415,7 +468,7 @@ def open_show_registration():
 
     def restore_show():
 
-        show_id = selected_show_id.get()
+        show_id = selected_show_id.get().upper()
 
         if show_id == "":
             messagebox.showwarning(
@@ -426,7 +479,7 @@ def open_show_registration():
 
         for show in shows:
 
-            if show["show_id"] == show_id:
+            if show["show_id"] == show_id.upper():
 
                 if show["status"] == "Deleted":
 
