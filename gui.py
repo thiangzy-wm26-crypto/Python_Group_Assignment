@@ -2,8 +2,7 @@ import tkinter as tk
 import show_registration_gui
 import report_v2_4
 import ticket_booking_gui
-# GUI முடித்த பிறகு, கீழே உள்ள '#' குறியீட்டை நீக்கிவிட்டு, உங்கள் சொந்த கோப்பு பெயரை ('.py' இல்லாமல்) மாற்றவும்:
-# import cancellation_gui
+import cancellation
 
 def open_show_page():
     show_registration_gui.open_show_registration()
@@ -11,11 +10,8 @@ def open_show_page():
 def open_booking_page():
     ticket_booking_gui.open_ticket_booking()
 
-# 3. Sheila (Booking Cancellation & Refund)
 def open_cancel_page():
-    # கீழே உள்ள வரியை உங்கள் சொந்த கோப்பு பெயர் மற்றும் function பெயருக்கு மாற்றவும் (உதாரணம்: cancellation_gui.open_cancel())
-    # குறிப்பு: உங்கள் GUI-ஐ இணைத்த பிறகு, கீழே உள்ள 'pass' ！！！ என்பதை நீக்கிவிட்டு உங்கள் function-ஐ எழுதவும்.
-    pass
+  
 
 def open_report_page():
     report_v2_4.reportMenu(window)
