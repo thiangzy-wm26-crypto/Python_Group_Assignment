@@ -63,7 +63,7 @@ class TicketBookFrame(tk.Frame):
 
         def show_list():
             self.show_listbox.delete(0, tk.END)
-            for s in show_registration.shows:
+            for s in show_registration_gui.shows:
                 if s.get("status", "Active") != "Active":
                     continue
                 line= f"{s['show_id']} | {s['show_title']} | {s['show_date']} | {s['show_time']} |RM{s['ticket_price']:.2f} | Left: {s['available_tickets']}"
@@ -120,10 +120,8 @@ class TicketBookFrame(tk.Frame):
             save_bookings()
 
         #>>Update Inventory
-             for s in show_registration_gui.shows:
-                if s["show_id"]== show["show_id"]:
-                    s["available_tickets"] -= qty
-                    break
+            show["available_tickets"] -= qty
+            show_registration_gui.save_shows()
             messagebox.showinfo("Booking Successful!!",
                                 "Booking ID : " + booking_id + "\n" +
                                 "Show       : " + show["show_title"] + "\n" +
