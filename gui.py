@@ -11,7 +11,7 @@ def open_booking_page():
     ticket_booking_gui.open_ticket_booking()
 
 def open_cancel_page():
-  
+    cancellation.open_cancel_page()
 
 def open_report_page():
     report_v2_4.reportMenu(window)
@@ -34,12 +34,11 @@ tk.Button(window, text="Show Registration", width=25,
 
 # Chow Xin Yi - Show Listing & Ticket Booking
 tk.Button(window, text="Ticket Booking", width=25,
-          command= open_booking_page).pack(pady=10)
+          command=open_booking_page).pack(pady=10)
 
 # Sheila - Booking Cancellation & Refund
-# (முடித்த பிறகு, அடைப்புக்குறிக்குள் , command=open_cancel_page என்று சேர்க்கவும்)
-#நாம முதல்ல முடிஞ்ச part-அ test பண்ணுவோம், முடிக்காததை சேர்த்தா error வரும். நான் சோம்பேறித்தனத்துல விடல, நீங்க GUI முடிச்சுட்டு function name-அ அங்க போட்டா போதும்!
-tk.Button(window, text="Booking Cancellation", width=25).pack(pady=10)
+tk.Button(window, text="Booking Cancellation", width=25,
+          command=open_cancel_page).pack(pady=10)
 
 # Sit Wei Yi - Payment & Sales Report
 tk.Button(window, text="Payment & Sales Report", width=25,
