@@ -1,12 +1,13 @@
 
 import tkinter as tk
 from tkinter import ttk, messagebox
-import show_registration
 
 
 # ==========================================
 # SHOW REGISTRATION GUI
 # ==========================================
+
+shows = []
 
 def open_show_registration():
 
@@ -142,7 +143,7 @@ def open_show_registration():
             table.delete(item)
 
         if show_list is None:
-            show_list = show_registration.shows
+            show_list = shows
 
         for show in show_list:
 
@@ -171,7 +172,7 @@ def open_show_registration():
         if data is None:
             return
 
-        for show in show_registration.shows:
+        for show in shows:
 
             if show["show_id"] == data["show_id"]:
                 messagebox.showerror(
@@ -180,7 +181,7 @@ def open_show_registration():
                 )
                 return
 
-        show_registration.shows.append(data)
+        shows.append(data)
 
         messagebox.showinfo(
             "Success",
@@ -197,7 +198,7 @@ def open_show_registration():
     def view_active_shows():
 
         active_shows = [
-            show for show in show_registration.shows
+            show for show in shows
             if show["status"] == "Active"
         ]
 
@@ -218,7 +219,7 @@ def open_show_registration():
             )
             return
 
-        for show in show_registration.shows:
+        for show in shows:
 
             if show["show_id"] == search_id:
 
@@ -263,7 +264,7 @@ def open_show_registration():
         values = table.item(selection[0], "values")
         show_id = values[0]
 
-        for show in show_registration.shows:
+        for show in shows:
 
             if show["show_id"] == show_id:
                 select_show(show)
@@ -275,21 +276,10 @@ def open_show_registration():
 
     def update_show():
 
-        old_id = selected_show_id.get()
-
-        if old_id == "":
-            messagebox.showwarning(
-                "Warning",
-                "Please select a show from the table first!"
-            )
-            return
-
-        data = get_form_data()
-
         if data is None:
             return
 
-        for show in show_registration.shows:
+        for show in shows:
 
             if show["show_id"] == old_id:
 
@@ -301,7 +291,7 @@ def open_show_registration():
                     return
 
                 if data["show_id"] != old_id:
-                    for other in show_registration.shows:
+                    for other in shows:
                         if other["show_id"] == data["show_id"]:
                             messagebox.showerror(
                                 "Error",
@@ -340,7 +330,7 @@ def open_show_registration():
             )
             return
 
-        for show in show_registration.shows:
+        for show in shows:
 
             if show["show_id"] == show_id:
 
@@ -364,23 +354,6 @@ def open_show_registration():
                         "Success",
                         "Show Soft Deleted Successfully!"
                     )
-
-                elif choice is False:
-
-                    confirm = messagebox.askyesno(
-                        "Confirm",
-                        "Permanently delete this show?"
-                    )
-
-                    if confirm:
-                        show_registration.shows.remove(show)
-
-                        messagebox.showinfo(
-                            "Success",
-                            "Show Permanently Deleted!"
-                        )
-
-                refresh_table()
                 clear_form()
                 return
 
@@ -396,7 +369,7 @@ def open_show_registration():
     def view_deleted_shows():
 
         deleted_shows = [
-            show for show in show_registration.shows
+            show for show in shows
             if show["status"] == "Deleted"
         ]
 
@@ -417,7 +390,7 @@ def open_show_registration():
             )
             return
 
-        for show in show_registration.shows:
+        for show in shows:
 
             if show["show_id"] == show_id:
 
