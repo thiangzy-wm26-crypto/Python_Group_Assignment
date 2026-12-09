@@ -25,7 +25,7 @@ for b in bookings:
     except(ValueError, KeyError):
         pass   
 bookings = load_bookings()
-bookingCount= {"booking": 500)
+bookingCount= {"booking": 500}
 
 class TicketBookFrame(tk.Frame):
     def __init__(self, parent):
