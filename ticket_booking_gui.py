@@ -11,12 +11,14 @@ def load_bookings():
     if os.path.exists(FILENAME):
         with open(FILENAME, "r") as f:
             return json.load(f)
-    return bookings
+    return []
     
 def save_bookings():
     with open(FILENAME, "w") as f:
         json.dump(bookings, f, indent= 4)
-
+        
+bookings = load_bookings()
+bookingCount= {"booking": 500}
 for b in bookings:
     try:
         num = int(b["booking_id"][1:])
@@ -24,8 +26,6 @@ for b in bookings:
             bookingCount["booking"] = num
     except(ValueError, KeyError):
         pass   
-bookings = load_bookings()
-bookingCount= {"booking": 500}
 
 class TicketBookFrame(tk.Frame):
     def __init__(self, parent):
