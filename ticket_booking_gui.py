@@ -5,7 +5,7 @@ import os
 
 import show_registration_gui
 
-FILENAME= "bookings.json"
+FILENAME= os.path.join(os.path.dirname(os.path.abspath(__file__)), "bookings.json")
 
 def load_bookings():
     if os.path.exists(FILENAME):
@@ -56,10 +56,19 @@ class TicketBookFrame(tk.Frame):
     #->CustName
         tk.Label(form, text= "Customer Name:").grid(row= 0, column= 4, sticky= tk.W+tk.E,
                                                     padx= 5, pady= 5)
-        self.name_entry= tk.Entry(form, width= 10)
+        self.name_entry= tk.Entry(form, width= 15)
         self.name_entry.grid(row= 0, column= 5, padx= 5, pady= 5)
+    #->SearchShows
+        search_form= tk.LabelFrame(self, text= "Search Shows", padx= 10, pady= 10)
+        search_form.pack(fill= "x", padx= 10, pady= 5)
+
+        tk.Label(search_form, text= "Show ID / Title / Date:").grid(row= 0, column= 0,
+                                                                   padx= 5, pady= 5)
+        self.search_entry= tk.Entry(search_form, width= 25)
+        self.search_entry.grid(row= 0, column= 1, padx= 5, pady= 5)
 
 
+        
         def show_list():
             self.show_listbox.delete(0, tk.END)
             for s in show_registration_gui.shows:
@@ -73,8 +82,50 @@ class TicketBookFrame(tk.Frame):
                 if s["show_id"].lower() == show_id.lower():
                     return s
             return None
+            
+         def search_shows():
+            keyword = self.search_entry.get().strip().lower()
 
-        def book_tickets():
+            if keyword == "":
+                messagebox.showwarning("Warning", "Please enter something to search!")
+                return
+
+            self.show_listbox.delete(0, tk.END)
+            found = 0
+            for s in show_registration_gui.shows:
+                if s.get("status", "Active") != "Active":
+                    continue
+                if (keyword in s["show_id"].lower() or
+                    keyword in s["show_title"].lower() or
+                    keyword in s["show_date"]):
+                    line= f"{s['show_id']} | {s['show_title']} | {s['show_date']} | {s['show_time']} |RM{s['ticket_price']:.2f} | Left: {s['available_tickets']}"
+                    self.show_listbox.insert(tk.END, line)
+                    found += 1
+
+            if found == 0:
+                messagebox.showinfo("Not Found", "No shows found!")
+                show_list()
+
+        def view_bookings():
+            if len(bookings) == 0:
+                messagebox.showinfo("Bookings", "No bookings yet!")
+                return
+
+            win = tk.Toplevel(self)
+            win.title("All Bookings")
+            win.geometry("750x350")
+
+            tk.Label(win, text= "==All Bookings==",
+                     font=("Arial Black", 12)).pack(pady= 10)
+            booking_listbox = tk.Listbox(win, height= 12, width= 90, font= ("Courier", 10))
+            booking_listbox.pack(padx= 10, pady= 5)
+
+            for b in bookings:
+                line= f"{b['booking_id']} | {b['show_id']} | {b['cust_Name']} | Qty: {b['quantity']} | RM{b['total_amt']:.2f} | {b['status']}"
+                booking_listbox.insert(tk.END, line)
+
+            
+            def book_tickets():
             show_id = self.show_id_entry.get().strip()
             qty_str = self.qty_entry.get().strip()
             name = self.name_entry.get().strip()
@@ -134,10 +185,13 @@ class TicketBookFrame(tk.Frame):
         #=>>Buttons!!
         tk.Button(form, text= "Book Tickets", command= book_tickets).grid(row= 0, column= 6, padx= 10)
         tk.Button(self, text= "Refresh Shows", command= show_list).pack(pady= 5)
+        tk.Button(search_form, text= "Search", command= search_shows).grid(row= 0, column= 2, padx= 5)
+        tk.Button(search_form, text= "Show All", command= show_list).grid(row= 0, column= 3, padx= 5)
+        tk.Button(self, text= "View Bookings", command= view_bookings).pack(pady= 5)
         show_list()
 
 def open_ticket_booking():
     window = tk.Toplevel()
     window.title("Ticket Booking")
-    window.geometry("850x480")
+    window.geometry("850x560")
     TicketBookFrame(window).pack(fill= "both", expand= True)
