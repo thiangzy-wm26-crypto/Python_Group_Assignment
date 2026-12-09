@@ -83,7 +83,7 @@ class TicketBookFrame(tk.Frame):
                     return s
             return None
             
-         def search_shows():
+        def search_shows():
             keyword = self.search_entry.get().strip().lower()
 
             if keyword == "":
@@ -125,7 +125,7 @@ class TicketBookFrame(tk.Frame):
                 booking_listbox.insert(tk.END, line)
 
             
-            def book_tickets():
+        def book_tickets():
             show_id = self.show_id_entry.get().strip()
             qty_str = self.qty_entry.get().strip()
             name = self.name_entry.get().strip()
