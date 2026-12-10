@@ -1,0 +1,47 @@
+[
+    {
+        "show_id": "S001",
+        "show_title": "I love python",
+        "show_date": "01/01/2027",
+        "show_time": "20:30",
+        "ticket_price": 20.0,
+        "available_tickets": 100,
+        "status": "Active"
+    },
+    {
+        "show_id": "M001",
+        "show_title": "I love java",
+        "show_date": "02/01/2027",
+        "show_time": "10:10",
+        "ticket_price": 20.0,
+        "available_tickets": 100,
+        "status": "Active"
+    },
+    {
+        "show_id": "K001",
+        "show_title": "cola vs pepsi",
+        "show_date": "05/02/2027",
+        "show_time": "15:30",
+        "ticket_price": 25.0,
+        "available_tickets": 50,
+        "status": "Active"
+    },
+    {
+        "show_id": "S002",
+        "show_title": "Bamboo bear",
+        "show_date": "30/01/2027",
+        "show_time": "13:40",
+        "ticket_price": 13.0,
+        "available_tickets": 75,
+        "status": "Active"
+    },
+    {
+        "show_id": "S003",
+        "show_title": "Spider 19 pro max",
+        "show_date": "01/03/2027",
+        "show_time": "10:10",
+        "ticket_price": 30.0,
+        "available_tickets": 100,
+        "status": "Active"
+    }
+]
